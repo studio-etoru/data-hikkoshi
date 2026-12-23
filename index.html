@@ -97,19 +97,30 @@ nav b{font-weight:900;font-size:19px;margin-right:auto}nav a{padding:9px 0;font-
 <p>お電話でのお話をご希望の場合は、その旨をお書きください。日時を決めて、こちらからおかけします。</p>
 <p class="fine">いただいた情報は、ご返信とお見積りのためだけに使います。お客さまの名簿など、個人情報は書かないでください。</p>
 <div><button class="btn" id="go">メールで相談する</button></div><p id="msg" role="status"></p><div id="copy" hidden><label for="out">ご相談の文面<textarea id="out" rows="8" readonly></textarea></label><button type="button" class="btn" id="cp" style="margin-top:12px">文面をコピー</button></div></form></div></section>
-<footer>スタジオ エトル　／　<a href="mailto:info@etoru.net">info@etoru.net</a></footer>
+<footer>スタジオ エトル　／　<a href="mailto:info@etoru.net">info@etoru.net</a><p style="margin-top:8px">訪問の数を匿名で数えています。お名前や相談の内容は集計に含みません。</p></footer>
 
 <script>{
 const DRAFT=false, MAIL='info@etoru.net';
+// 訪問数の計測。送り先はここだけ。空にすると何も送らない。名前・メール・相談の文は送らない
+const COUNT='https://c.etoru.net/dh/e';
+const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghijklmnopqrstuvwxyz012345'[b&31]).join('');
+const Q=new URLSearchParams(location.search), visit=rnd(8);let vid=rnd(24),me='0';
+try{const L=localStorage;if(Q.get('me')==='1')L.setItem('dh_me','1');if(Q.get('me')==='0')L.removeItem('dh_me');me=L.getItem('dh_me')==='1'?'1':'0';
+ const o=L.getItem('dh_vid');if(/^[a-z0-9-]{8,40}$/.test(o||''))vid=o;else L.setItem('dh_vid',vid)}catch{}
+const count=(ev,x={})=>{try{if(COUNT&&location.hostname==='data.etoru.net')navigator.sendBeacon(COUNT+'?'+new URLSearchParams({ev,vid,v:visit,...x,me}))}catch{}};
 const H=['NM','FLG3','YMD','KIN'],O=[['ﾔﾏﾀﾞ ﾀﾛｳ','1','4120401','0012800'],['ｻﾄｳ ﾊﾅｺ','9','4150715','0000000'],['ﾐﾅﾄｼｮｳｶｲ','1','4111005','0138000'],['ｽｽﾞｷ ｲﾁﾛｳ','1','4200910','0004500']];
 const N=[[2,'YMDは、登録日','4120401 は 2000年4月1日','先頭の4は「平成」を表す番号でした'],[3,'KINは、まだ受け取っていない代金','0012800 は 12,800円','請求書の控えと金額が合いました'],[1,'FLG3の「9」は、取引をやめた印？','「9」の方だけ、近ごろの売上がありません','推測で決めず、お客さまに確認します']];
 const $=i=>document.getElementById(i);
 const show=k=>{const c=i=>i===k?' class="on"':'';$('old').innerHTML='<table><tr>'+H.map((h,i)=>`<th${c(i)}>${h}</th>`).join('')+'</tr>'+O.map(r=>'<tr>'+r.map((v,i)=>`<td${c(i)}>${v}</td>`).join('')+'</tr>').join('')+'</table>';document.querySelectorAll('#neu button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k))};
 $('neu').innerHTML=N.map(n=>`<button type="button" id="n${n[0]}" data-k="${n[0]}"${n[0]===1?' class="ask"':''}><b>${n[1]}</b><span>${n[2]}</span><span>${n[3]}</span></button>`).join('');
 $('neu').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)};show(1);
+{const x={};try{const h=new URL(document.referrer).hostname.toLowerCase();if(h!==location.hostname&&/^[a-z0-9.-]{1,60}$/.test(h))x.ref=h}catch{}
+ for(const k of['utm_source','utm_campaign']){const u=Q.get(k)||'';if(/^[A-Za-z0-9_-]{1,32}$/.test(u))x[k]=u}count('view',x)}
+if('IntersectionObserver'in window){const seen=new IntersectionObserver(a=>{if(a.some(i=>i.isIntersecting)){seen.disconnect();count('contact')}},{rootMargin:'0px 0px -25% 0px'});seen.observe($('contact'))}
 $('f').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),m=$('msg');
  const body=`ご相談の内容：${d.kind}\nお名前：${d.name}\nメールアドレス：${d.email}\n\n${d.text}`;
  if(DRAFT){m.textContent='下書きのため、まだ送信されません。';return}
+ count('send',{kind:{'引っ越し':'move','引き受け':'takeover'}[d.kind]||'other'});
  $('out').value=body;$('copy').hidden=false;
  m.textContent=`メールの画面を開きます。そのまま送信してください。開かないときは、下の文面を ${MAIL} へお送りください。`;
  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('データの引っ越しの相談（'+d.kind+'）')}&body=${encodeURIComponent(body.replace(/\r?\n/g,'\r\n'))}`};
