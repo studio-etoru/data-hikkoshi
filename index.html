@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>データの引っ越し スタジオ エトル</title>
+<meta name="description" content="書き出し機能のない古いシステムから、データを取り出して次のシステムへ移します。スタジオ エトル。日本全国対応。">
+<link rel="canonical" href="https://data.etoru.net/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--kraft:light-dark(#dcab6b,#4a3319);--deep:light-dark(#c08c4b,#33230f);--paper:light-dark(#fff,#1d1712);--ink:light-dark(#1f1710,#f8ecdc);--soft:light-dark(#5b4a38,#cdb79c);--line:light-dark(#e2d6c6,#4a3b2b);--red:light-dark(#c81e36,#ff7b88);--btn:#c81e36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;word-break:auto-phrase}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3{font-weight:900;line-height:1.3;margin:0;text-wrap:balance}h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:28px}h3{font-size:21px}
+p{margin:0;max-width:40em}a{color:inherit}
+.btn{display:inline-block;background:var(--btn);color:#fff;font:700 17px/1.4 inherit;font-family:inherit;border:0;border-radius:4px;padding:14px 26px;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>
+.hero{background:var(--kraft)}nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(28px,4vw,52px)}
+nav b{font-weight:900;font-size:19px;margin-right:auto}nav a{padding:9px 0;font-size:15px;font-weight:700}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:17em}.hero .lead{margin:18px 0 24px;font-size:17px;font-weight:700}
+.demo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;margin-top:40px;align-items:stretch}
+.box{background:var(--deep);padding:18px;position:relative;box-shadow:0 10px 0 -4px #0003}.box.new{background:var(--paper)}
+.box h2{font-size:18px;margin:0 0 10px}.box table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}.box th,.box td{text-align:left;padding:12px 8px;border-top:1px solid #0003}.box .on{background:#fff;color:#1f1710}
+.new button{all:unset;box-sizing:border-box;display:block;width:100%;border:2px solid var(--line);padding:11px 13px;margin-bottom:10px;cursor:pointer;line-height:1.6}
+.new button[aria-pressed=true]{border-color:var(--red)}.new button:focus-visible{outline:3px solid var(--ink)}
+.new button b{display:block;font-size:18px}.new button span{display:block;font-size:14px;color:var(--soft)}.new button.ask b{color:var(--red)}
+.note{font-size:14px;margin-top:22px;max-width:none}
+@media(max-width:700px){.demo{grid-template-columns:minmax(0,1fr)}.box{padding:14px}.box table{font-size:13px}.box th,.box td{padding:10px 5px}}
+</style>
+<header class="band hero"><div class="in">
+<nav><b>スタジオ エトル</b><a href="#work">できること</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="#contact">相談する</a></nav>
+<h1>「データは取り出せません」と言われた方へ</h1>
+<p class="lead">書き出し機能がない。作った会社がもうない。説明書も残っていない。そんなシステムの中身を直接調べ、次のシステムへ引っ越しさせます。日本全国に対応します。</p>
+<a class="btn" href="#contact">まずは相談する（無料）</a>
+<div class="demo">
+<section class="box" aria-label="システムの中にあったデータ"><h2>システムの中にあったデータ</h2><div id="old"></div></section>
+<section class="box new" aria-label="調べて分かった意味"><h2>調べて分かったこと</h2><div id="neu"></div></section>
+</div>
+<p class="note">「調べて分かったこと」を押すと、元のデータのどこを指すかが分かります。データは見本です。</p>
+</div></header>
+
+<style>.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 56px}.two h3{font-size:24px;padding-bottom:12px;margin-bottom:14px;border-bottom:4px solid var(--kraft)}.two ul{padding-left:1.2em;margin:16px 0 0}.two li{margin:6px 0}</style>
+<section class="band" id="work"><div class="in"><h2>書き出し機能のないシステムだけを、お受けしています</h2><div class="two">
+<div><h3>新しいシステムへ移したい</h3><p>乗り換え先は決まった。でも、今のシステムにはデータを書き出すボタンがない。</p><ul><li>データベースやファイルを直接調べて取り出し</li><li>記号や番号だけの項目の、意味の突き止め</li><li>新しいシステムに入る形への作り直し</li></ul></div>
+<div><h3>まだ使い続けたいが、中身が分からない</h3><p>作った人はもういない。壊れたらどうなるのか、誰も答えられない。</p><ul><li>画面の裏や夜中に動く処理の洗い出し</li><li>止まると困る順にまとめた一覧表</li><li>PHPなどで作られた小さなシステムの保守</li></ul></div>
+</div><p style="margin-top:32px;font-weight:700">書き出し機能があるシステムは、その機能を使うほうが早くて安く済むため、お受けしていません。</p></div></section>
+
+<style>.steps{background:var(--kraft)}ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}ol li{background:var(--paper);padding:20px}ol h3{margin-bottom:8px}ol p{font-size:15px}</style>
+<section class="band steps"><div class="in"><h2>元のデータには手を付けず、写しで作業します</h2><ol>
+<li><h3>下見</h3><p>画面の写真などを見せていただき、調べる見込みがあるかをお伝えします。</p></li>
+<li><h3>調査</h3><p>中身を調べ、取り出せるかと金額をお伝えします。意味を決められない項目は、一つずつ伺います。</p></li>
+<li><h3>試しの引っ越し</h3><p>写しを使って一度移し、新しいシステムで見え方を確かめます。</p></li>
+<li><h3>数を合わせる</h3><p>件数と金額の合計を前後で比べ、その表をお渡しします。</p></li>
+<li><h3>本番</h3><p>お休みの日や営業時間の外に合わせて切り替えます。</p></li>
+</ol></div></section>
+
+<style>.pr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:20px 0;border-top:2px solid var(--line);align-items:baseline}.pr strong{font-size:clamp(22px,3.4vw,32px);font-weight:900;white-space:nowrap}.pr p{grid-column:1/-1;color:var(--soft)}@media(max-width:480px){.pr{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band" id="price"><div class="in"><h2>料金の目安（税別）</h2>
+<div class="pr"><h3>相談と下見</h3><strong>無料</strong><p>画面の写真などを見せていただき、調べる値打ちがあるかをお伝えします。現地へ伺う場合のみ、交通費の実費をいただくことがあります。</p></div>
+<div class="pr"><h3>取り出せるかの調査</h3><strong>50,000円</strong><p>中身を実際に調べ、取り出せるか、引っ越しにいくらかかるかを報告書にします。取り出せないと分かった場合も、調査の費用はいただきます。</p></div>
+<div class="pr"><h3>データの引っ越し</h3><strong>200,000円から</strong><p>件数より、中身を調べる手間で変わります。金額は調査のあとに決めます。</p></div>
+<div class="pr"><h3>オプション：レプリカの制作</h3><strong>別途お見積り</strong><p>今のシステムを丸ごと写した、動くレプリカを先に作ります。引っ越しも修理もまずそこで試すので、毎日お使いのシステムに触れずに結果を確かめられます。ソフトの種類や契約によっては、作れない場合があります。</p></div>
+<div class="pr"><h3>見えない処理の棚卸し</h3><strong>50,000円</strong><p>小さなシステム1つを調べ、何が、いつ動き、止まると何が困るかを一覧表にします。</p></div>
+<div class="pr"><h3>システムの引き受け</h3><strong>月30,000円から</strong><p>棚卸しのあとにお受けします。一人で見ているため、お受けできる数に限りがあります。</p></div>
+<div class="pr"><h3>交通費</h3><strong>実費</strong><p>現地へ伺う必要があるときに、いただく場合があります。かかる場合は、伺う前に金額をお伝えします。</p></div>
+</div></section>
+
+<style>.me{background:var(--deep)}.me .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px 56px;align-items:center}.big{font-weight:900;font-size:clamp(44px,8vw,88px);line-height:1.1}.big small{display:block;font-size:18px;margin-bottom:6px}.me p+p{margin-top:14px}@media(max-width:700px){.me .in{grid-template-columns:minmax(0,1fr)}}</style>
+<section class="band me"><div class="in"><div class="big"><small>2000年から扱っていたデータ</small>毎月<br>1億件超</div><div><h2 style="margin-bottom:14px">一人のエンジニアが、最初から最後まで担当します</h2><p>2000年から、毎月1億件を超えるデータを整え、集計する仕組みを扱っていた実績があります。</p><p>いまはお店向けの業務システムを開発しています。古いPHPのレジを、お店で使いながら少しずつ新しいものへ移し替えてきました。</p></div></div></section>
+
+<style>details{border-top:2px solid var(--line);padding:4px 0}details:last-child{border-bottom:2px solid var(--line)}summary{font-weight:700;font-size:18px;padding:14px 0;cursor:pointer}details p{padding:0 0 18px}</style>
+<section class="band" id="faq"><div class="in"><h2>よくある質問</h2>
+<details open><summary>うまくいかなかったら、どうなりますか</summary><p>元のシステムは残したまま切り替えます。問題があれば元に戻し、これまでどおり営業できるようにします。</p></details>
+<details><summary>一人でされていて、大丈夫ですか</summary><p>作業の手順と設定は書面にしてお渡しします。ほかの技術者が見ても続けられる形で残します。</p></details>
+<details><summary>引っ越しのあとに間違いが見つかったら</summary><p>お渡しから30日以内なら、こちらの作業が原因の間違いは無料で直します。</p></details>
+<details><summary>金額は後から増えますか</summary><p>調査のあとに金額を決めます。増える場合は、作業の前にご相談します。</p></details>
+<details><summary>書き出し機能があるかどうか、分かりません</summary><p>メニューに「エクスポート」「書き出し」「CSV出力」がなければ、ないと考えて構いません。迷うときは、そのままご相談ください。</p></details>
+<details><summary>何のソフトを使っているのか、自分でも分かりません</summary><p>大丈夫です。画面の写真を1枚見せていただければ、そこから調べます。</p></details>
+<details><summary>お客さまの個人情報が入っています</summary><p>最初の下見では、名前や電話番号を隠した見本で構いません。実際のデータをお預かりする前に、扱い方と消去の時期を書面で決めます。</p></details>
+<details><summary>移せないこともありますか</summary><p>あります。契約で取り出しが認められていない場合や、他社のクラウドで動いていて中に入れない場合です。下見で分かる場合は、費用をいただく前にお伝えします。中を調べて初めて分かることもあります。</p></details>
+<details><summary>新しいシステムも選んでもらえますか</summary><p>ご相談には乗れます。すでに決まっている場合は、そのシステムに合わせてデータを整えます。</p></details>
+</div></section>
+
+<style>.ct{background:var(--kraft)}form{background:var(--paper);padding:clamp(20px,4vw,40px);display:grid;gap:20px;max-width:760px}label,legend{font-weight:700;display:block;padding:0}fieldset{border:0;margin:0;padding:0}fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}input[type=radio]{width:20px;height:20px;accent-color:var(--btn);flex:none}form input:not([type=radio]),textarea{width:100%;font:500 16px/1.6 inherit;font-family:inherit;padding:11px 12px;margin-top:6px;border:2px solid var(--soft);border-radius:4px;background:var(--paper);color:var(--ink)}#msg{font-weight:700;min-height:1.8em}.fine{font-size:14px;color:var(--soft)}footer{background:var(--ink);color:var(--paper);padding:24px max(5vw,16px);font-size:14px}</style>
+<section class="band ct" id="contact"><div class="in"><h2>まずは、困っていることを聞かせてください</h2>
+<form id="f"><fieldset><legend>ご相談の内容</legend>
+<label><input type="radio" name="kind" id="k1" value="引っ越し" checked>書き出せないデータを、新しいシステムへ移したい</label>
+<label><input type="radio" name="kind" id="k2" value="引き受け">作った人がいないシステムを見てほしい</label>
+<label><input type="radio" name="kind" id="k3" value="その他">どちらか分からない、その他</label></fieldset>
+<label for="nm">お名前<input id="nm" name="name" autocomplete="name" required></label>
+<label for="em">メールアドレス<input id="em" name="email" type="email" autocomplete="email" required></label>
+<label for="tx">困っていること<textarea id="tx" name="text" rows="5" required placeholder="例：10年使った顧客管理を替えたいが、書き出すボタンがない。作った会社とは連絡が取れない。"></textarea></label>
+<p class="fine">いただいた情報は、ご返信とお見積りのためだけに使います。お客さまの名簿など、個人情報は書かないでください。</p>
+<div><button class="btn" id="go">メールで相談する</button></div><p id="msg" role="status"></p><div id="copy" hidden><label for="out">ご相談の文面<textarea id="out" rows="8" readonly></textarea></label><button type="button" class="btn" id="cp" style="margin-top:12px">文面をコピー</button></div></form></div></section>
+<footer>スタジオ エトル　／　<a href="mailto:info@etoru.net">info@etoru.net</a></footer>
+
+<script>{
+const DRAFT=false, MAIL='info@etoru.net';
+const H=['NM','FLG3','YMD','KIN'],O=[['ﾔﾏﾀﾞ ﾀﾛｳ','1','4120401','0012800'],['ｻﾄｳ ﾊﾅｺ','9','4150715','0000000'],['ﾐﾅﾄｼｮｳｶｲ','1','4111005','0138000'],['ｽｽﾞｷ ｲﾁﾛｳ','1','4200910','0004500']];
+const N=[[2,'YMDは、登録日','4120401 は 2000年4月1日','先頭の4は「平成」を表す番号でした'],[3,'KINは、まだ受け取っていない代金','0012800 は 12,800円','請求書の控えと金額が合いました'],[1,'FLG3の「9」は、取引をやめた印？','「9」の方だけ、近ごろの売上がありません','推測で決めず、お客さまに確認します']];
+const $=i=>document.getElementById(i);
+const show=k=>{const c=i=>i===k?' class="on"':'';$('old').innerHTML='<table><tr>'+H.map((h,i)=>`<th${c(i)}>${h}</th>`).join('')+'</tr>'+O.map(r=>'<tr>'+r.map((v,i)=>`<td${c(i)}>${v}</td>`).join('')+'</tr>').join('')+'</table>';document.querySelectorAll('#neu button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k))};
+$('neu').innerHTML=N.map(n=>`<button type="button" id="n${n[0]}" data-k="${n[0]}"${n[0]===1?' class="ask"':''}><b>${n[1]}</b><span>${n[2]}</span><span>${n[3]}</span></button>`).join('');
+$('neu').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)};show(1);
+$('f').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),m=$('msg');
+ const body=`ご相談の内容：${d.kind}\nお名前：${d.name}\nメールアドレス：${d.email}\n\n${d.text}`;
+ if(DRAFT){m.textContent='下書きのため、まだ送信されません。';return}
+ $('out').value=body;$('copy').hidden=false;
+ m.textContent=`メールの画面を開きます。そのまま送信してください。開かないときは、下の文面を ${MAIL} へお送りください。`;
+ location.href=`mailto:${MAIL}?subject=${encodeURIComponent('データの引っ越しの相談（'+d.kind+'）')}&body=${encodeURIComponent(body.replace(/\r?\n/g,'\r\n'))}`};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('cp').textContent='コピーしました'}catch{$('out').select()}};
+}</script>
+</body></html>
