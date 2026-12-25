@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>乗っ取られても全部は読めない暗号化 スタジオ エトル</title>
+<meta name="description" content="お名前や住所などの個人情報を、サーバーを乗っ取られても全部は読めない形で暗号化して保存します。古いシステムの引っ越しと一緒にもご相談いただけます。スタジオ エトル。">
+<link rel="canonical" href="https://data.etoru.net/angouka.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--kraft:light-dark(#dcab6b,#4a3319);--deep:light-dark(#c08c4b,#33230f);--paper:light-dark(#fff,#1d1712);--ink:light-dark(#1f1710,#f8ecdc);--soft:light-dark(#5b4a38,#cdb79c);--line:light-dark(#e2d6c6,#4a3b2b);--red:light-dark(#c81e36,#ff7b88);--btn:#c81e36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip;word-break:auto-phrase}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3{font-weight:900;line-height:1.3;margin:0;text-wrap:balance}h2{font-size:clamp(26px,3.6vw,38px);margin-bottom:28px}h3{font-size:21px}
+p{margin:0;max-width:40em}a{color:inherit}
+.btn{display:inline-block;background:var(--btn);color:#fff;font:700 17px/1.4 inherit;font-family:inherit;border:0;border-radius:4px;padding:14px 26px;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<style>.warn{background:#1f1710;color:#f8ecdc}.warn h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:16px}.warn p{color:#f8ecdc}.warn .fine{color:#cdb79c;font-size:14px;margin-top:10px}
+.cmp{width:100%;border-collapse:collapse;margin:28px 0 8px;font-size:16px;line-height:1.45}.cmp th,.cmp td{padding:13px 10px;border-bottom:1px solid #f8ecdc33;text-align:center;vertical-align:middle}.cmp th{font-size:14px;font-weight:700}.cmp th:first-child,.cmp td:first-child{text-align:left;font-weight:700}
+.cmp .ng{color:#ff8f9b;font-weight:900}.cmp .ok{color:#8fe3b0;font-weight:900}.cmp .mid{color:#ffd37a;font-weight:900}.warn .btn{margin-top:26px}
+@media(max-width:600px){.cmp{font-size:13px}.cmp th,.cmp td{padding:10px 5px}}</style>
+<style>
+.hero{background:var(--kraft)}nav{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;margin-bottom:clamp(28px,4vw,52px)}
+nav b{font-weight:900;font-size:19px;margin-right:auto}nav b a{text-decoration:none}nav a{padding:9px 0;font-size:15px;font-weight:700}
+.hero h1{font-size:clamp(32px,5vw,52px);max-width:17em}.hero .lead{margin:18px 0 24px;font-size:17px;font-weight:700}
+.scroll{overflow-x:auto}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin:8px 0 22px}
+.flow .st{border:3px solid var(--line);padding:18px;background:var(--paper)}.flow .st b{display:block;font-size:19px;font-weight:900;margin-bottom:6px}.flow .st span{display:block;font-size:15px;color:var(--soft);line-height:1.6}
+.flow .st.key{border-color:var(--btn)}.flow .ar{align-self:center;font-weight:900;font-size:28px;color:var(--soft)}
+.flow .ic{font-size:30px;line-height:1;margin-bottom:10px}
+@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow .ar{transform:rotate(90deg);justify-self:center}}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 46px}.list h3{font-size:20px;padding-bottom:10px;margin-bottom:10px;border-bottom:4px solid var(--kraft)}
+.pale{background:var(--deep)}
+.cond{margin:16px 0;padding-left:1.3em}.cond li{margin:6px 0;max-width:40em}
+.ct{background:var(--kraft)}
+footer{background:var(--ink);color:var(--paper);padding:24px max(5vw,16px);font-size:14px}
+</style>
+<header class="band hero"><div class="in">
+<nav><b><a href="./">スタジオ エトル</a></b><a href="./">データの引っ越し</a><a href="#how">仕組み</a><a href="#note">先にお伝えすること</a><a href="#contact">相談する</a></nav>
+<h1>乗っ取られても、全部は読めない暗号化</h1>
+<p class="lead">よくある暗号化は、サーバーを乗っ取られると、アプリと同じように全件を開けられてしまいます。お名前や住所、電話番号を、1件ずつしか開かない形で保存し、乗っ取られたときの被害を一部に絞ります。</p>
+<p>この形の暗号化を、事業者のシステムで実際に構築しています。古いシステムの引っ越しと一緒に行えば、作り替えは一度で済みます。</p>
+<p style="margin-top:24px"><a class="btn" href="./?enc=1#contact">暗号化について相談する（無料）</a></p>
+</div></header>
+
+<section class="band" id="how"><div class="in"><h2>仕組みは、3つの置き場に分けるだけです</h2>
+<div class="flow" role="img" aria-label="データの置き場、開封係、鍵の置き場の3つに分かれ、開封係だけが鍵を借りて1件ずつ開く図">
+<div class="st"><div class="ic" aria-hidden="true">📦</div><b>データの置き場</b><span>個人情報は封をしたまま保存します。ここだけ持ち出されても読めません。</span></div>
+<div class="ar" aria-hidden="true">→</div>
+<div class="st"><div class="ic" aria-hidden="true">✂️</div><b>開封係</b><span>必要なときに1件ずつ開くプログラムです。いつ、何件開いたかを記録します。</span></div>
+<div class="ar" aria-hidden="true">←</div>
+<div class="st key"><div class="ic" aria-hidden="true">🔑</div><b>鍵の置き場</b><span>データとは別の機械に置きます。鍵そのものは外に出しません。</span></div>
+</div>
+<p>サーバーを乗っ取られても、開封係が開ける件数には上限があり、記録も残ります。気づいて止めるまでの被害を、一部に絞ることを目指す作りです。</p>
+</div></section>
+
+<section class="band warn"><div class="in"><h2>暗号化にも、守れる範囲の違いがあります</h2>
+<div class="scroll"><table class="cmp"><tr><th>守り方</th><th>サーバーの乗っ取り</th><th>ディスクや控えの持ち出し</th><th>データベースからの抜き取り</th></tr>
+<tr><td>暗号化なし</td><td class="ng">読まれる</td><td class="ng">読まれる</td><td class="ng">読まれる</td></tr>
+<tr><td>ディスクやデータベースごとの暗号化</td><td class="ng">読まれる</td><td class="ok">守れる</td><td class="ng">読まれる</td></tr>
+<tr><td>項目ごとの暗号化<br><small>（アプリが鍵を使える）</small></td><td class="ng">全部読まれる</td><td class="ok">守れる</td><td class="ok">守れる</td></tr>
+<tr><td>乗っ取られても全部は読めない暗号化</td><td class="mid">一部に絞れる</td><td class="ok">守れる</td><td class="ok">守れる</td></tr></table></div><p class="fine">一般的な傾向です。作り方によって変わります。ディスクの暗号化で控えを守れるのは、控えも暗号化されている場合です。</p>
+</div></section>
+
+<section class="band"><div class="in"><h2>システムに合わせて、組み合わせます</h2><div class="list">
+<div><h3>使い終わった情報は、鍵ごと捨てる</h3><p>発送が終わった届け先など、使い道がなくなった情報は、鍵を捨てて二度と開かない状態にします。法律で残す義務がある記録とは、鍵を分けます。</p></div>
+<div><h3>控えは、社内から取りに行く</h3><p>バックアップは、外のサーバーから送り出すのではなく、社内の閉じた機械が取りに行きます。外のサーバーに古い控えを残しません。</p></div>
+<div><h3>名前の検索は、手元の画面で</h3><p>お名前で探す仕組みを、サーバーではなく、使う人の画面の中で動かします。サーバーの上では名前を開きません。</p></div>
+<div><h3>鍵の一部を、手元の小さな装置に</h3><p>鍵を2つに分け、一方を手元の小さな装置に持たせます。サーバーと装置の両方がそろわないと開きません。</p></div>
+</div></div></section>
+
+<section class="band pale" id="report"><div class="in"><h2>漏えいしたときの、国への報告について</h2>
+<p>個人情報が漏えいし、たとえば1,000人を超える場合などは、個人情報保護委員会への報告と、本人への通知が義務になっています。ただし、高度な暗号化をしていた個人データは、報告の対象から外れる扱いです。</p>
+<p style="margin-top:14px">委員会の解説では、そのための条件として、主に次の2つが挙げられています。</p>
+<ul class="cond"><li>その時点の技術水準で、第三者が読める状態にするのが難しい暗号化をしていること</li>
+<li>暗号化したデータと鍵を分け、鍵そのものが漏れないように管理していること</li></ul>
+<p>この暗号化は、この考え方に沿って作ります。ただし、実際の事故で報告が要らないかどうかは、その時の状況で判断されます。こちらから「報告が要らなくなる」とはお約束できません。</p>
+<p style="margin-top:14px;font-size:14px">出典：<a href="https://www.ppc.go.jp/all_faq_index/faq1-q6-19_">個人情報保護委員会「よくある質問」Q6-19</a></p>
+</div></section>
+
+<section class="band" id="note"><div class="in"><h2>先にお伝えしておくこと</h2><div class="list">
+<div><h3>鍵をなくすと、元に戻せません</h3><p>鍵を失えば、私にも開けられません。誰が鍵を持ち、なくしたときにどうするかを、作る前に決めて書面にします。</p></div>
+<div><h3>できなくなる検索や集計があります</h3><p>封をした項目は、サーバーで並べ替えたり集計したりできなくなります。どの業務に響くかを、設計の前にお伝えします。</p></div>
+<div><h3>使う人のパソコンの守りは別です</h3><p>サーバー側の守りを固めても、画面を使う人のパソコンが乗っ取られれば、そこで見える情報は読まれます。こちらは別の対策が必要です。</p></div>
+<div><h3>「絶対に安全」ではありません</h3><p>被害を小さくするための作りです。外部の専門家による点検をご希望の場合は、その段取りもご相談ください。</p></div>
+</div></div></section>
+
+<section class="band ct" id="contact"><div class="in"><h2>料金は、システムを見てからお見積りします</h2>
+<p>対象の項目の数や、今の作りによって大きく変わります。まずは今のシステムのことを聞かせてください。相談と下見は無料です。</p>
+<p style="margin-top:24px"><a class="btn" href="./?enc=1#contact">暗号化について相談する</a></p>
+</div></section>
+
+<footer>スタジオ エトル　／　<a href="mailto:info@etoru.net">info@etoru.net</a>　／　<a href="./">データの引っ越し</a></footer>
+</body></html>

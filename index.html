@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>データの引っ越し スタジオ エトル</title>
-<meta name="description" content="書き出し機能のない古いシステムから、データを取り出して次のシステムへ移します。スタジオ エトル。日本全国対応。">
+<meta name="description" content="書き出し機能のない古いシステムから、データを取り出して次のシステムへ移します。個人情報の暗号化もご相談ください。スタジオ エトル。日本全国対応。">
 <link rel="canonical" href="https://data.etoru.net/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <style>
@@ -32,7 +32,7 @@ nav b{font-weight:900;font-size:19px;margin-right:auto}nav a{padding:9px 0;font-
 @media(max-width:700px){.demo{grid-template-columns:minmax(0,1fr)}.box{padding:14px}.box table{font-size:13px}.box th,.box td{padding:10px 5px}}
 </style>
 <header class="band hero"><div class="in">
-<nav><b>スタジオ エトル</b><a href="#work">できること</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="#contact">相談する</a></nav>
+<nav><b>スタジオ エトル</b><a href="#work">できること</a><a href="angouka.html">暗号化</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="#contact">相談する</a></nav>
 <h1>「データは取り出せません」と言われた方へ</h1>
 <p class="lead">書き出し機能がない。作った会社がもうない。説明書も残っていない。そんなシステムの中身を直接調べ、次のシステムへ引っ越しさせます。日本全国に対応します。</p>
 <a class="btn" href="#contact">まずは相談する（無料）</a>
@@ -49,6 +49,20 @@ nav b{font-weight:900;font-size:19px;margin-right:auto}nav a{padding:9px 0;font-
 <div><h3>まだ使い続けたいが、中身が分からない</h3><p>作った人はもういない。壊れたらどうなるのか、誰も答えられない。</p><ul><li>画面の裏や夜中に動く処理の洗い出し</li><li>止まると困る順にまとめた一覧表</li><li>PHPなどで作られた小さなシステムの保守</li></ul></div>
 </div><p style="margin-top:32px;font-weight:700">書き出し機能があるシステムは、その機能を使うほうが早くて安く済むため、お受けしていません。</p></div></section>
 
+<style>.scroll{overflow-x:auto}.warn{background:#1f1710;color:#f8ecdc}.warn h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:16px}.warn p{color:#f8ecdc}.warn .fine{color:#cdb79c;font-size:14px;margin-top:10px}
+.cmp{width:100%;border-collapse:collapse;margin:28px 0 8px;font-size:16px;line-height:1.45}.cmp th,.cmp td{padding:13px 10px;border-bottom:1px solid #f8ecdc33;text-align:center;vertical-align:middle}.cmp th{font-size:14px;font-weight:700}.cmp th:first-child,.cmp td:first-child{text-align:left;font-weight:700}
+.cmp .ng{color:#ff8f9b;font-weight:900}.cmp .ok{color:#8fe3b0;font-weight:900}.cmp .mid{color:#ffd37a;font-weight:900}.warn .btn{margin-top:26px}
+@media(max-width:600px){.cmp{font-size:13px}.cmp th,.cmp td{padding:10px 5px}}</style>
+<section class="band warn" id="pii"><div class="in"><h2>名簿や住所が入っていたら、ご注意ください</h2>
+<p>古いシステムには、お客さまの個人情報がそのまま保存されていることがよくあります。引っ越しは、守り方を見直す一番手間の少ない機会です。</p>
+<div class="scroll"><table class="cmp"><tr><th>守り方</th><th>サーバーの乗っ取り</th><th>ディスクや控えの持ち出し</th><th>データベースからの抜き取り</th></tr>
+<tr><td>暗号化なし</td><td class="ng">読まれる</td><td class="ng">読まれる</td><td class="ng">読まれる</td></tr>
+<tr><td>ディスクやデータベースごとの暗号化</td><td class="ng">読まれる</td><td class="ok">守れる</td><td class="ng">読まれる</td></tr>
+<tr><td>項目ごとの暗号化<br><small>（アプリが鍵を使える）</small></td><td class="ng">全部読まれる</td><td class="ok">守れる</td><td class="ok">守れる</td></tr>
+<tr><td>乗っ取られても全部は読めない暗号化</td><td class="mid">一部に絞れる</td><td class="ok">守れる</td><td class="ok">守れる</td></tr></table></div><p class="fine">一般的な傾向です。作り方によって変わります。ディスクの暗号化で控えを守れるのは、控えも暗号化されている場合です。</p>
+<p style="margin-top:18px">鍵を別の場所に置いていても、アプリが自由に鍵を使える作りなら、サーバーを乗っ取られたときに全件まとめて開けられてしまいます。スタジオ エトルでは、乗っ取られても1件ずつしか開かない暗号化を、事業者のシステムで実際に構築しています。</p>
+<a class="btn" href="angouka.html">乗っ取られても全部は読めない暗号化</a></div></section>
+
 <style>.steps{background:var(--kraft)}ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px}ol li{background:var(--paper);padding:20px}ol h3{margin-bottom:8px}ol p{font-size:15px}</style>
 <section class="band steps"><div class="in"><h2>元のデータには手を付けず、写しで作業します</h2><ol>
 <li><h3>下見</h3><p>画面の写真などを見せていただき、調べる見込みがあるかをお伝えします。</p></li>
@@ -64,6 +78,7 @@ nav b{font-weight:900;font-size:19px;margin-right:auto}nav a{padding:9px 0;font-
 <div class="pr"><h3>取り出せるかの調査</h3><strong>50,000円</strong><p>中身を実際に調べ、取り出せるか、引っ越しにいくらかかるかを報告書にします。取り出せないと分かった場合も、調査の費用はいただきます。</p></div>
 <div class="pr"><h3>データの引っ越し</h3><strong>200,000円から</strong><p>件数より、中身を調べる手間で変わります。金額は調査のあとに決めます。</p></div>
 <div class="pr"><h3>オプション：レプリカの制作</h3><strong>別途お見積り</strong><p>今のシステムを丸ごと写した、動くレプリカを先に作ります。引っ越しも修理もまずそこで試すので、毎日お使いのシステムに触れずに結果を確かめられます。ソフトの種類や契約によっては、作れない場合があります。</p></div>
+<div class="pr"><h3>オプション：個人情報の暗号化</h3><strong>別途お見積り</strong><p>引っ越し先で、お名前や住所などを暗号化して保存する形に作り替えます。乗っ取られても一度に全部は開かない形にします。<a href="angouka.html">詳しく</a></p></div>
 <div class="pr"><h3>見えない処理の棚卸し</h3><strong>50,000円</strong><p>小さなシステム1つを調べ、何が、いつ動き、止まると何が困るかを一覧表にします。</p></div>
 <div class="pr"><h3>システムの引き受け</h3><strong>月30,000円から</strong><p>棚卸しのあとにお受けします。一人で見ているため、お受けできる数に限りがあります。</p></div>
 <div class="pr"><h3>交通費</h3><strong>実費</strong><p>現地へ伺う必要があるときに、いただく場合があります。かかる場合は、伺う前に金額をお伝えします。</p></div>
@@ -85,12 +100,13 @@ nav b{font-weight:900;font-size:19px;margin-right:auto}nav a{padding:9px 0;font-
 <details><summary>新しいシステムも選んでもらえますか</summary><p>ご相談には乗れます。すでに決まっている場合は、そのシステムに合わせてデータを整えます。</p></details>
 </div></section>
 
-<style>.ct{background:var(--kraft)}form{background:var(--paper);padding:clamp(20px,4vw,40px);display:grid;gap:20px;max-width:760px}label,legend{font-weight:700;display:block;padding:0}fieldset{border:0;margin:0;padding:0}fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}input[type=radio]{width:20px;height:20px;accent-color:var(--btn);flex:none}form input:not([type=radio]),textarea{width:100%;font:500 16px/1.6 inherit;font-family:inherit;padding:11px 12px;margin-top:6px;border:2px solid var(--soft);border-radius:4px;background:var(--paper);color:var(--ink)}#msg{font-weight:700;min-height:1.8em}.fine{font-size:14px;color:var(--soft)}footer{background:var(--ink);color:var(--paper);padding:24px max(5vw,16px);font-size:14px}</style>
+<style>.ct{background:var(--kraft)}form{background:var(--paper);padding:clamp(20px,4vw,40px);display:grid;gap:20px;max-width:760px}label,legend{font-weight:700;display:block;padding:0}fieldset{border:0;margin:0;padding:0}fieldset label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}input[type=checkbox]{width:20px;height:20px;accent-color:var(--btn);flex:none}input[type=radio]{width:20px;height:20px;accent-color:var(--btn);flex:none}form input:not([type=radio]),textarea{width:100%;font:500 16px/1.6 inherit;font-family:inherit;padding:11px 12px;margin-top:6px;border:2px solid var(--soft);border-radius:4px;background:var(--paper);color:var(--ink)}#msg{font-weight:700;min-height:1.8em}.fine{font-size:14px;color:var(--soft)}footer{background:var(--ink);color:var(--paper);padding:24px max(5vw,16px);font-size:14px}</style>
 <section class="band ct" id="contact"><div class="in"><h2>まずは、困っていることを聞かせてください</h2>
 <form id="f"><fieldset><legend>ご相談の内容</legend>
 <label><input type="radio" name="kind" id="k1" value="引っ越し" checked>書き出せないデータを、新しいシステムへ移したい</label>
 <label><input type="radio" name="kind" id="k2" value="引き受け">作った人がいないシステムを見てほしい</label>
 <label><input type="radio" name="kind" id="k3" value="その他">どちらか分からない、その他</label></fieldset>
+<label class="chk" for="enc"><input type="checkbox" id="enc" name="enc" value="はい">個人情報の暗号化も相談したい</label>
 <label for="nm">お名前<input id="nm" name="name" autocomplete="name" required></label>
 <label for="em">メールアドレス<input id="em" name="email" type="email" autocomplete="email" required></label>
 <label for="tx">困っていること<textarea id="tx" name="text" rows="5" required placeholder="例：10年使った顧客管理を替えたいが、書き出すボタンがない。作った会社とは連絡が取れない。"></textarea></label>
@@ -107,6 +123,7 @@ const rnd=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghij
 const Q=new URLSearchParams(location.search), visit=rnd(8);let vid=rnd(24),me='0';
 try{const L=localStorage;if(Q.get('me')==='1')L.setItem('dh_me','1');if(Q.get('me')==='0')L.removeItem('dh_me');me=L.getItem('dh_me')==='1'?'1':'0';
  const o=L.getItem('dh_vid');if(/^[a-z0-9-]{8,40}$/.test(o||''))vid=o;else L.setItem('dh_vid',vid)}catch{}
+if(Q.get('enc')==='1'){const c=document.getElementById('enc');if(c)c.checked=true}
 const count=(ev,x={})=>{try{if(COUNT&&location.hostname==='data.etoru.net')navigator.sendBeacon(COUNT+'?'+new URLSearchParams({ev,vid,v:visit,...x,me}))}catch{}};
 const H=['NM','FLG3','YMD','KIN'],O=[['ﾔﾏﾀﾞ ﾀﾛｳ','1','4120401','0012800'],['ｻﾄｳ ﾊﾅｺ','9','4150715','0000000'],['ﾐﾅﾄｼｮｳｶｲ','1','4111005','0138000'],['ｽｽﾞｷ ｲﾁﾛｳ','1','4200910','0004500']];
 const N=[[2,'YMDは、登録日','4120401 は 2000年4月1日','先頭の4は「平成」を表す番号でした'],[3,'KINは、まだ受け取っていない代金','0012800 は 12,800円','請求書の控えと金額が合いました'],[1,'FLG3の「9」は、取引をやめた印？','「9」の方だけ、近ごろの売上がありません','推測で決めず、お客さまに確認します']];
@@ -118,7 +135,7 @@ $('neu').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.k)}
  for(const k of['utm_source','utm_campaign']){const u=Q.get(k)||'';if(/^[A-Za-z0-9_-]{1,32}$/.test(u))x[k]=u}count('view',x)}
 if('IntersectionObserver'in window){const seen=new IntersectionObserver(a=>{if(a.some(i=>i.isIntersecting)){seen.disconnect();count('contact')}},{rootMargin:'0px 0px -25% 0px'});seen.observe($('contact'))}
 $('f').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),m=$('msg');
- const body=`ご相談の内容：${d.kind}\nお名前：${d.name}\nメールアドレス：${d.email}\n\n${d.text}`;
+ const body=`ご相談の内容：${d.kind}${d.enc?'（個人情報の暗号化も相談したい）':''}\nお名前：${d.name}\nメールアドレス：${d.email}\n\n${d.text}`;
  if(DRAFT){m.textContent='下書きのため、まだ送信されません。';return}
  count('send',{kind:{'引っ越し':'move','引き受け':'takeover'}[d.kind]||'other'});
  $('out').value=body;$('copy').hidden=false;
