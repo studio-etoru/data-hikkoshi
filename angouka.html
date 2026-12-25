@@ -27,11 +27,10 @@ p{margin:0;max-width:40em}a{color:inherit}
 nav b{font-weight:900;font-size:19px;margin-right:auto}nav b a{text-decoration:none}nav a{padding:9px 0;font-size:15px;font-weight:700}
 .hero h1{font-size:clamp(32px,5vw,52px);max-width:17em}.hero .lead{margin:18px 0 24px;font-size:17px;font-weight:700}
 .scroll{overflow-x:auto}
-.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin:8px 0 22px}
-.flow .st{border:3px solid var(--line);padding:18px;background:var(--paper)}.flow .st b{display:block;font-size:19px;font-weight:900;margin-bottom:6px}.flow .st span{display:block;font-size:15px;color:var(--soft);line-height:1.6}
-.flow .st.key{border-color:var(--btn)}.flow .ar{align-self:center;font-weight:900;font-size:28px;color:var(--soft)}
-.flow .ic{font-size:30px;line-height:1;margin-bottom:10px}
-@media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow .ar{transform:rotate(90deg);justify-self:center}}
+.kf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:10px;align-items:center;margin:8px 0 24px;padding:26px 22px;background:#fff;color:#222;border:1px solid #ddd;border-radius:12px;max-width:980px;text-align:center;line-height:1.5}
+.kb{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px;border-radius:14px}.kb b{font-size:20px;font-weight:900}.sv{background:#e9f0fb;border:2px solid #1a5fac}.me2{background:#eaf5ec;border:5px solid #2e8b57}
+.km{display:grid;gap:8px;justify-items:center}.kl{width:100%;display:flex;align-items:center;gap:8px}.kl::before,.kl::after{content:"";flex:1;height:4px;background:#555}.kl::after{height:20px;background:linear-gradient(#555,#555) 0 50%/calc(100% - 18px) 4px no-repeat,linear-gradient(#555,#555) 100% 0/18px 100% no-repeat;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+@media(max-width:700px){.kf{grid-template-columns:minmax(0,1fr);padding:18px}.kl{flex-direction:column;gap:6px}.kl::before{flex:none;width:4px;height:22px}.kl::after{flex:none;width:20px;height:30px;background:linear-gradient(#555,#555) 50% 0/4px 14px no-repeat,linear-gradient(#555,#555) 0 100%/100% 16px no-repeat;clip-path:polygon(0 0,100% 0,100% 14px,50% 100%,0 14px)}}
 .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:26px 46px}.list h3{font-size:20px;padding-bottom:10px;margin-bottom:10px;border-bottom:4px solid var(--kraft)}
 .pale{background:var(--deep)}
 .cond{margin:16px 0;padding-left:1.3em}.cond li{margin:6px 0;max-width:40em}
@@ -41,20 +40,18 @@ footer{background:var(--ink);color:var(--paper);padding:24px max(5vw,16px);font-
 <header class="band hero"><div class="in">
 <nav><b><a href="./">スタジオ エトル</a></b><a href="./">データの引っ越し</a><a href="#how">仕組み</a><a href="#note">先にお伝えすること</a><a href="#contact">相談する</a></nav>
 <h1>乗っ取られても、全部は読めない暗号化</h1>
-<p class="lead">よくある暗号化は、サーバーを乗っ取られると、アプリと同じように全件を開けられてしまいます。お名前や住所、電話番号を、1件ずつしか開かない形で保存し、乗っ取られたときの被害を一部に絞ります。</p>
+<p class="lead">よくある暗号化は、サーバーを乗っ取られると、アプリと同じように全件を開けられてしまいます。お名前や住所、電話番号に鍵をかけたまま保存し、使う人のスマホやPCに届いてから開けます。</p>
 <p>この形の暗号化を、事業者のシステムで実際に構築しています。古いシステムの引っ越しと一緒に行えば、作り替えは一度で済みます。</p>
 <p style="margin-top:24px"><a class="btn" href="./?enc=1#contact">暗号化について相談する（無料）</a></p>
 </div></header>
 
-<section class="band" id="how"><div class="in"><h2>仕組みは、3つの置き場に分けるだけです</h2>
-<div class="flow" role="img" aria-label="データの置き場、開封係、鍵の置き場の3つに分かれ、開封係だけが鍵を借りて1件ずつ開く図">
-<div class="st"><div class="ic" aria-hidden="true">📦</div><b>データの置き場</b><span>個人情報は封をしたまま保存します。ここだけ持ち出されても読めません。</span></div>
-<div class="ar" aria-hidden="true">→</div>
-<div class="st"><div class="ic" aria-hidden="true">✂️</div><b>開封係</b><span>必要なときに1件ずつ開くプログラムです。いつ、何件開いたかを記録します。</span></div>
-<div class="ar" aria-hidden="true">←</div>
-<div class="st key"><div class="ic" aria-hidden="true">🔑</div><b>鍵の置き場</b><span>データとは別の機械に置きます。鍵そのものは外に出しません。</span></div>
+<section class="band" id="how"><div class="in"><h2>鍵は、使う人の手元で開けます</h2>
+<div class="kf">
+<div class="kb sv"><b>サーバー</b><svg viewBox="0 0 60 68" width="62" aria-hidden="true"><path d="M14 34V22a16 16 0 0 1 32 0v12" fill="none" stroke="#1a5fac" stroke-width="6.5"/><rect x="5" y="30" width="50" height="36" rx="5" fill="#1a5fac"/><circle cx="30" cy="46" r="6" fill="#fff"/></svg><span>データに<br>鍵をかけます。</span></div>
+<div class="km"><span>データは鍵をかけたまま<br>スマホやPCに届きます。</span><div class="kl"><svg viewBox="0 0 60 68" width="34" aria-hidden="true"><path d="M14 34V22a16 16 0 0 1 32 0v12" fill="none" stroke="#1a5fac" stroke-width="6.5"/><rect x="5" y="30" width="50" height="36" rx="5" fill="#1a5fac"/><circle cx="30" cy="46" r="6" fill="#fff"/></svg></div><span>途中であけることは<br>できません。</span></div>
+<div class="kb me2"><b>使う人のスマホやPC</b><svg viewBox="0 0 60 68" width="62" aria-hidden="true"><path d="M14 34V22a16 16 0 0 1 32 0v3" fill="none" stroke="#2e8b57" stroke-width="6.5"/><rect x="5" y="30" width="50" height="36" rx="5" fill="#2e8b57"/><circle cx="30" cy="46" r="6" fill="#fff"/></svg><span>指紋・顔・暗証番号で<br>鍵を開けます。</span></div>
 </div>
-<p>サーバーを乗っ取られても、開封係が開ける件数には上限があり、記録も残ります。気づいて止めるまでの被害を、一部に絞ることを目指す作りです。</p>
+<p>サーバーには、鍵を開ける役目を持たせません。サーバーを乗っ取られても、保存してあるデータは鍵がかかったままです。開いた画面を守るのは、使う人の役目になります。</p>
 </div></section>
 
 <section class="band warn"><div class="in"><h2>暗号化にも、守れる範囲の違いがあります</h2>
@@ -66,6 +63,7 @@ footer{background:var(--ink);color:var(--paper);padding:24px max(5vw,16px);font-
 </div></section>
 
 <section class="band"><div class="in"><h2>システムに合わせて、組み合わせます</h2><div class="list">
+<div><h3>会社の側で開く情報は、1件ずつ</h3><p>配送のように会社の側で読む必要がある情報は、専用のプログラムだけが1件ずつ開く形にします。件数に上限を付け、開いた記録を残します。</p></div>
 <div><h3>使い終わった情報は、鍵ごと捨てる</h3><p>発送が終わった届け先など、使い道がなくなった情報は、鍵を捨てて二度と開かない状態にします。法律で残す義務がある記録とは、鍵を分けます。</p></div>
 <div><h3>控えは、社内から取りに行く</h3><p>バックアップは、外のサーバーから送り出すのではなく、社内の閉じた機械が取りに行きます。外のサーバーに古い控えを残しません。</p></div>
 <div><h3>名前の検索は、手元の画面で</h3><p>お名前で探す仕組みを、サーバーではなく、使う人の画面の中で動かします。サーバーの上では名前を開きません。</p></div>
