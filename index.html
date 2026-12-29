@@ -571,7 +571,7 @@ footer p { margin-top: 8px; }
 </main>
 
 <footer>
-  <div class="in">スタジオ エトル　／　<a href="mailto:info@etoru.net">info@etoru.net</a><p>訪問の数を匿名で数えています。お名前や相談の内容は集計に含みません。</p></div>
+  <div class="in">スタジオ エトル　／　<a href="mailto:info@etoru.net">info@etoru.net</a><p>訪問の数を匿名で数えています。お名前や相談の文章は集計に含みません。</p></div>
 </footer>
 
 <script>{
@@ -596,7 +596,7 @@ if('IntersectionObserver'in window){const seen=new IntersectionObserver(a=>{if(a
 $('f').onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target)),m=$('msg');
  const body=`ご相談の内容：${d.kind}${d.enc?'（個人情報の暗号化も相談したい）':''}\nお名前：${d.name}\nメールアドレス：${d.email}\n\n${d.text}`;
  if(DRAFT){m.textContent='下書きのため、まだ送信されません。';return}
- count('send',{kind:{'引っ越し':'move','引き受け':'takeover'}[d.kind]||'other'});
+ count('send',{kind:{'引っ越し':'move','引き受け':'takeover'}[d.kind]||'other',...(d.enc?{enc:'1'}:{})});
  $('out').value=body;$('copy').hidden=false;
  m.textContent=`メールの画面を開きます。そのまま送信してください。開かないときは、下の文面を ${MAIL} へお送りください。`;
  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('データの引っ越しの相談（'+d.kind+'）')}&body=${encodeURIComponent(body.replace(/\r?\n/g,'\r\n'))}`};
