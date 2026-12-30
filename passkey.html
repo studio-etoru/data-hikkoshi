@@ -319,8 +319,7 @@ footer p { margin-top: 8px; }
     margin: 12mm;
   }
 
-  .site-header,
-  footer {
+  .site-header {
     display: none !important;
   }
   .pk-page {
@@ -343,7 +342,7 @@ footer p { margin-top: 8px; }
     break-before: page;
   }
   .pk-picture {
-    width: 108mm;
+    width: 116mm;
     max-width: 100%;
     margin-inline: auto;
     page-break-inside: avoid;
@@ -354,6 +353,7 @@ footer p { margin-top: 8px; }
     break-inside: avoid;
   }
 }
+@media print { footer { margin: 3mm 0 0; padding: 2mm 0 0; font-size: 10pt; } footer .in { padding: 0; } }
 </style>
 </head>
 <body>
@@ -370,13 +370,13 @@ footer p { margin-top: 8px; }
 
     <div class="pk-gallery">
       <div class="pk-group">
-        <img class="pk-picture" src="img/passkey/1-password.jpg" width="1200" height="888" alt="パスワードは、合言葉。言うと聞かれ、盗んだ人も入れて、何度でも使える。">
-        <img class="pk-picture" src="img/passkey/2-passkey.jpg" width="1200" height="888" alt="パスキーは、はんこ。はんこは渡さず、毎回ちがう紙に押すので、古い紙では入れない。">
+        <img class="pk-picture" src="img/passkey/1-password.jpg" width="1200" height="800" alt="パスワードは、合言葉。言うと聞かれ、盗んだ人も入れて、何度でも使える。">
+        <img class="pk-picture" src="img/passkey/2-passkey.jpg" width="1200" height="800" alt="パスキーは、はんこ。はんこは渡さず、毎回ちがう紙に押すので、古い紙では入れない。">
       </div>
       <div class="pk-group">
-        <img class="pk-picture" src="img/passkey/3-drawer.jpg" width="1200" height="888" alt="顔・指紋・PIN は、はんこをしまった引き出しを開ける。会社には届かない。">
-        <img class="pk-picture" src="img/passkey/4-first.jpg" width="1200" height="888" alt="パスワードは今も大事。新しい機械に、はんこがないときは、最初は合言葉で入り、はんこができる。">
-        <img class="pk-picture" src="img/passkey/6-care.jpg" width="1200" height="888" alt="気をつけること。みんなの機械にパスキーは作らない。なくしたら、サービスに連絡。PIN は人に教えない。">
+        <img class="pk-picture" src="img/passkey/3-drawer.jpg" width="1200" height="800" alt="顔・指紋・PIN は、はんこをしまった引き出しを開ける。会社には届かない。">
+        <img class="pk-picture" src="img/passkey/4-first.jpg" width="1200" height="800" alt="パスワードは今も大事。新しい機械に、はんこがないときは、最初は合言葉で入り、はんこができる。">
+        <img class="pk-picture" src="img/passkey/6-care.jpg" width="1200" height="800" alt="気をつけること。みんなの機械にパスキーは作らない。なくしたら、サービスに連絡。PIN は人に教えない。">
       </div>
     </div>
 
@@ -387,7 +387,7 @@ footer p { margin-top: 8px; }
 </main>
 
 <footer>
-  <div class="in">スタジオ エトル　／　<a href="mailto:info@etoru.net">info@etoru.net</a>　／　<a href="./">データの引っ越し</a></div>
+  <div class="in">スタジオ エトル　／　<a href="./">https://data.etoru.net</a>　／　<a href="mailto:info@etoru.net">info@etoru.net</a></div>
 </footer>
 </body>
 </html>
