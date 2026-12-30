@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>絵で見る パスワード・パスキー・PIN スタジオ エトル</title>
+<meta name="description" content="パスワード、パスキー、PIN の違いを、絵で説明します。スタジオ エトル。">
+<link rel="canonical" href="https://data.etoru.net/passkey.html">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap">
+<style>
+
+:root {
+  color-scheme: light;
+  --linen: #FAF7F0;
+  --white: #FFFFFF;
+  --ink: #232A27;
+  --green: #235C46;
+  --line: #D9DED7;
+  --alert: #902D37;
+  --caution: #70501D;
+  --radius: 16px;
+  --gutter: clamp(16px, 4.5vw, 64px);
+  --measure: 1160px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--ink);
+  font: 400 16px/1.8 "Noto Sans JP", sans-serif;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 800; line-height: 1.35; }
+h2 { margin-bottom: 28px; font-size: clamp(25px, 3.3vw, 38px); }
+h3 { font-size: clamp(18px, 2vw, 22px); }
+h1 span, h2 span, h3 span { display: inline-block; white-space: nowrap; }
+p { max-width: 44em; }
+a { color: var(--green); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
+.band { padding: clamp(44px, 7vw, 88px) var(--gutter); }
+.in { width: 100%; max-width: var(--measure); margin-inline: auto; }
+.btn {
+  display: inline-block;
+  max-width: 100%;
+  padding: 14px 26px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: var(--green);
+  color: var(--white);
+  font: inherit;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn:hover { text-decoration: underline; }
+.fine { font-size: 14px; }
+.panel { border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+
+.site-header { padding: 20px var(--gutter) 0; }
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px clamp(12px, 2.1vw, 28px);
+}
+.site-header b {
+  margin-inline-end: auto;
+  font-size: clamp(23px, 3vw, 34px);
+  font-weight: 900;
+  line-height: 1.4;
+}
+.site-header nav a:not(.btn) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.site-header nav b a:not(.btn) { font-size: inherit; font-weight: inherit; }
+.site-header nav a { white-space: nowrap; }
+.site-header nav a:hover { text-decoration: underline; }
+.site-header nav .btn { padding: 10px 16px; font-size: 15px; }
+
+.hero { padding: clamp(58px, 9vw, 130px) var(--gutter) clamp(48px, 7vw, 96px); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+  grid-template-areas: "intro card" "action card";
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+}
+.hero-intro { grid-area: intro; }
+.hero h1 {
+  font-size: clamp(32px, 4.1vw, 50px);
+  font-weight: 900;
+  overflow-wrap: normal;
+}
+.hero h1 .ending { display: block; }
+.hero .lead { margin: 20px 0 0; font-size: clamp(16px, 1.7vw, 20px); font-weight: 500; }
+.hero-card {
+  grid-area: card;
+  padding: clamp(20px, 3vw, 38px);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 800;
+  line-height: 1.5;
+}
+.hero-action { grid-area: action; }
+.hero .btn { padding: 16px clamp(26px, 4vw, 54px); font-size: clamp(18px, 2.1vw, 24px); }
+
+.white-band { background: var(--white); border-block: 1px solid var(--line); }
+.kf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: clamp(14px, 2.3vw, 26px);
+  text-align: center;
+  line-height: 1.5;
+}
+.kb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 18px 10px;
+  border-radius: var(--radius);
+}
+.kb b { font-size: 20px; font-weight: 900; }
+.sv { background: var(--linen); border-color: var(--line); }
+.me2 { border: 2px solid var(--green); }
+.sv b, .sv svg, .kl svg { color: var(--caution); }
+.me2 b, .me2 svg { color: var(--green); }
+.km { display: grid; gap: 8px; justify-items: center; }
+.kl { width: 100%; display: flex; align-items: center; gap: 8px; }
+.kl svg { flex: none; }
+.kl::before, .kl::after {
+  content: "";
+  flex: 1;
+  height: 4px;
+  background: var(--green);
+}
+.kl::after {
+  height: 20px;
+  background:
+    linear-gradient(var(--green), var(--green)) 0 50% / calc(100% - 18px) 4px no-repeat,
+    linear-gradient(var(--green), var(--green)) 100% 0 / 18px 100% no-repeat;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%);
+}
+.detail-title { margin: 32px 0 10px; }
+.prose p + p { margin-top: 14px; }
+
+.warn h2 { margin-bottom: 16px; }
+.scroll {
+  margin-top: 24px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--white);
+}
+.cmp {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.cmp th, .cmp td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  vertical-align: middle;
+}
+.cmp thead th { font-size: 14px; }
+.cmp tr > :first-child { width: 32%; text-align: left; }
+.cmp tbody tr:last-child > * { border-bottom: 0; }
+.cmp tbody tr:last-child th { border-inline-start: 4px solid var(--green); }
+.cmp .ng { color: var(--alert); font-weight: 800; }
+.cmp .ok { color: var(--green); font-weight: 800; }
+.cmp .mid { color: var(--caution); font-weight: 800; }
+.warn .fine { margin-top: 10px; }
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 32px);
+}
+.two > div { padding: clamp(18px, 3vw, 32px); }
+.two h3 { margin-bottom: 12px; color: var(--green); }
+.cond { margin: 16px 0; padding-inline-start: 1.35em; }
+.cond li { max-width: 44em; }
+.cond li + li { margin-top: 6px; }
+.ct .panel { max-width: 760px; padding: clamp(16px, 4vw, 40px); }
+.ct .btn { margin-top: 24px; }
+footer {
+  padding: 24px var(--gutter);
+  border-top: 1px solid var(--line);
+  background: var(--white);
+  font-size: 14px;
+}
+footer p { margin-top: 8px; }
+
+@media (max-width: 800px) {
+  .site-header b { flex-basis: 100%; }
+  .hero { padding-top: 40px; }
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "card" "action";
+  }
+  .hero .btn { display: block; width: 100%; }
+}
+@media (max-width: 700px) {
+  .kf { grid-template-columns: minmax(0, 1fr); }
+  .kl { flex-direction: column; gap: 6px; }
+  .kl::before { flex: none; width: 4px; height: 22px; }
+  .kl::after {
+    flex: none;
+    width: 20px;
+    height: 30px;
+    background:
+      linear-gradient(var(--green), var(--green)) 50% 0 / 4px 14px no-repeat,
+      linear-gradient(var(--green), var(--green)) 0 100% / 100% 16px no-repeat;
+    clip-path: polygon(0 0, 100% 0, 100% 14px, 50% 100%, 0 14px);
+  }
+}
+@media (max-width: 640px) {
+  .site-header { padding-top: 14px; }
+  .site-header nav { column-gap: 14px; }
+  .site-header nav > a:not(.btn), .site-header nav .btn { font-size: 14px; }
+  .hero { padding-top: 30px; padding-bottom: 30px; }
+  .hero h1 { font-size: clamp(28px, 8.9vw, 37px); }
+  .hero .lead { margin-top: 14px; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media (max-width: 750px) {
+  .cmp {
+    min-width: 0;
+    table-layout: fixed;
+    font-size: 13px;
+  }
+  .cmp th, .cmp td { padding: 10px 4px; }
+  .cmp thead th { font-size: inherit; }
+  .cmp tr > :first-child { width: 30%; }
+  .cmp thead th:nth-child(2) { width: 27%; }
+}
+
+@media (max-width: 640px) {
+  @supports (word-break: auto-phrase) {
+    main :is(.lead, .hero-card, .kf, .btn) {
+      word-break: auto-phrase;
+      overflow-wrap: normal;
+    }
+  }
+
+  @supports not (word-break: auto-phrase) {
+    main :is(.hero-card, .btn) { text-wrap: balance; }
+  }
+}
+
+@media (max-width: 455px) {
+  .site-header nav {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+  .site-header nav > b { grid-column: 1 / -1; }
+  .site-header nav > .btn {
+    justify-self: start;
+    min-height: 44px;
+  }
+}
+.hero h1 .ending { white-space: normal; }
+</style>
+<style>
+.pk-page {
+  padding: clamp(32px, 6vw, 72px) var(--gutter);
+}
+.pk-inner {
+  max-width: var(--measure);
+  margin-inline: auto;
+}
+.pk-title {
+  font-size: clamp(28px, 4.2vw, 48px);
+  overflow-wrap: normal;
+}
+.pk-lead {
+  margin-top: 14px;
+  font-size: clamp(17px, 2vw, 20px);
+}
+.pk-gallery {
+  --pk-gap: clamp(16px, 3vw, 36px);
+  margin-top: clamp(20px, 4vw, 40px);
+}
+.pk-group + .pk-group,
+.pk-picture + .pk-picture {
+  margin-top: var(--pk-gap);
+}
+.pk-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.pk-action {
+  margin-top: clamp(24px, 4vw, 44px);
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  .site-header,
+  footer {
+    display: none !important;
+  }
+  .pk-page {
+    padding: 0;
+  }
+  .pk-title {
+    font-size: 20pt;
+  }
+  .pk-lead {
+    margin-top: 2mm;
+    font-size: 12pt;
+  }
+  .pk-gallery {
+    --pk-gap: 4mm;
+    margin-top: 4mm;
+  }
+  .pk-group + .pk-group {
+    margin-top: 0;
+    page-break-before: always;
+    break-before: page;
+  }
+  .pk-picture {
+    width: 108mm;
+    max-width: 100%;
+    margin-inline: auto;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .pk-action {
+    margin-top: 4mm;
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="in">
+    <b><a href="./">スタジオ エトル</a></b><a href="./">データの引っ越し</a><a href="angouka.html">暗号化</a><a class="btn" href="./#contact">相談する</a>
+  </nav>
+</header>
+
+<main class="pk-page">
+  <div class="pk-inner">
+    <h1 class="pk-title"><span>絵で見る</span> <span>パスワード・</span><wbr><span>パスキー・</span><wbr><span>PIN</span></h1>
+    <p class="pk-lead">3 つの言葉の違いを、絵で説明します。</p>
+
+    <div class="pk-gallery">
+      <div class="pk-group">
+        <img class="pk-picture" src="img/passkey/1-password.jpg" width="1200" height="888" alt="パスワードは、合言葉。言うと聞かれ、盗んだ人も入れて、何度でも使える。">
+        <img class="pk-picture" src="img/passkey/2-passkey.jpg" width="1200" height="888" alt="パスキーは、はんこ。はんこは渡さず、毎回ちがう紙に押すので、古い紙では入れない。">
+      </div>
+      <div class="pk-group">
+        <img class="pk-picture" src="img/passkey/3-drawer.jpg" width="1200" height="888" alt="顔・指紋・PIN は、はんこをしまった引き出しを開ける。会社には届かない。">
+        <img class="pk-picture" src="img/passkey/4-first.jpg" width="1200" height="888" alt="パスワードは今も大事。新しい機械に、はんこがないときは、最初は合言葉で入り、はんこができる。">
+        <img class="pk-picture" src="img/passkey/6-care.jpg" width="1200" height="888" alt="気をつけること。みんなの機械にパスキーは作らない。なくしたら、サービスに連絡。PIN は人に教えない。">
+      </div>
+    </div>
+
+    <div class="pk-action">
+      <a class="btn" href="angouka.html">暗号化について見る</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="in">スタジオ エトル　／　<a href="mailto:info@etoru.net">info@etoru.net</a>　／　<a href="./">データの引っ越し</a></div>
+</footer>
+</body>
+</html>
